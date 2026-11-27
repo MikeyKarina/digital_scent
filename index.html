@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07131b">
+  <meta name="description" content="Digital Scent — an interactive project command centre for building a scent communication system.">
+  <title>Digital Scent — Project Command Centre</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="ambient ambient-a"></div><div class="ambient ambient-b"></div><div class="grain"></div>
+  <div class="app-shell">
+    <aside class="sidebar glass">
+      <a class="brand" href="#overview" aria-label="Digital Scent home">
+        <span class="brand-mark"><span></span><span></span><span></span></span>
+        <span><b>DIGITAL</b><small>SCENT LAB</small></span>
+      </a>
+      <div class="workspace-label">WORKSPACE <span class="live-dot"></span></div>
+      <nav class="nav">
+        <a class="nav-link active" href="#overview"><i>◈</i> Overview <kbd>01</kbd></a>
+        <a class="nav-link" href="#roadmap"><i>⌁</i> Roadmap <kbd>02</kbd></a>
+        <a class="nav-link" href="#requirements"><i>▤</i> Requirements <kbd>03</kbd></a>
+        <a class="nav-link" href="#architecture"><i>⌘</i> Architecture <kbd>04</kbd></a>
+        <a class="nav-link" href="#lab"><i>⌬</i> Experiment lab <kbd>05</kbd></a>
+        <a class="nav-link" href="#journal"><i>✎</i> Project journal <kbd>06</kbd></a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="mini-status">
+          <div class="mini-status-top"><span>PROJECT HEALTH</span><span class="health-pill">IN PLANNING</span></div>
+          <div class="health-line"><span></span></div>
+          <small>Build the first working demonstration.</small>
+        </div>
+        <button class="sidebar-action" id="exportBtn">⇩ <span>Export for ChatGPT</span></button>
+        <button class="sidebar-action" id="importBtn">⇧ <span>Import ChatGPT update</span></button>
+        <input id="importFile" type="file" accept="application/json,.json" hidden>
+        <div class="profile"><div class="avatar">DS</div><div><b>Digital Scent</b><small>Prototype 01 · v0.1</small></div><span class="more">•••</span></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div class="crumb">PROJECTS <span>/</span> <b>DIGITAL SCENT</b></div>
+        <div class="top-actions"><span class="saved-state"><span class="live-dot"></span> <span id="saveState">Saved locally</span></span><button class="icon-btn" id="themeBtn" title="Toggle light/dark appearance">☼</button><button class="top-cta" id="quickAdd">＋ Add update</button></div>
+      </header>
+
+      <section class="hero" id="overview">
+        <div class="hero-copy">
+          <div class="eyebrow"><span class="eyebrow-line"></span> THE FUTURE HAS A NEW DIMENSION</div>
+          <h1>Make the invisible<br><em>transmittable.</em></h1>
+          <p class="hero-sub">A research and build workspace for turning scent into a communicable digital medium — from first circuit to remote scent transmission.</p>
+          <div class="hero-meta"><span class="status-chip"><span class="pulse"></span> PROTOTYPE 01 · ACTIVE</span><span class="meta-divider"></span><span>PROJECT START <b>27 NOV 2026</b></span><span class="meta-divider"></span><span>BUILD TRACK <b>FOUNDATION</b></span></div>
+          <div class="hero-buttons"><a class="primary-btn" href="#roadmap">Explore roadmap <span>↗</span></a><button class="secondary-btn" id="heroUpdate">＋ Log progress</button></div>
+        </div>
+        <div class="hero-visual" aria-label="Abstract scent signal visualization">
+          <div class="orbital orbital-one"></div><div class="orbital orbital-two"></div><div class="orbital orbital-three"></div>
+          <div class="core-glass"><div class="core-inner"><div class="core-symbol">✳</div><div class="core-label">SCENT<br>SIGNAL</div></div></div>
+          <span class="orbit-tag tag-a">CAPTURE <b>01</b></span><span class="orbit-tag tag-b">ENCODE <b>02</b></span><span class="orbit-tag tag-c">TRANSMIT <b>03</b></span><span class="orbit-tag tag-d">RECREATE <b>04</b></span>
+          <div class="visual-caption"><span class="tiny-bars"><i></i><i></i><i></i><i></i><i></i></span> SIGNAL PATH / 001</div>
+        </div>
+      </section>
+
+      <section class="metric-grid">
+        <article class="metric-card glass"><div class="metric-head"><span>OVERALL COMPLETION</span><span class="metric-icon">◉</span></div><div class="metric-value"><strong id="overallPct">0%</strong><span class="metric-trend">PROJECT TRACKER</span></div><div class="progress-track"><span id="overallBar"></span></div><div class="metric-foot"><span id="taskCount">0 of 20 milestones complete</span><span class="muted">Live</span></div></article>
+        <article class="metric-card glass"><div class="metric-head"><span>BUILD READINESS</span><span class="metric-icon">⌁</span></div><div class="metric-value"><strong id="readinessPct">0%</strong><span class="metric-trend">REQUIREMENTS</span></div><div class="progress-track teal"><span id="readinessBar"></span></div><div class="metric-foot"><span id="reqCount">0 of 12 requirements ready</span><span class="muted">Tracked</span></div></article>
+        <article class="metric-card glass"><div class="metric-head"><span>ACTIVE PHASE</span><span class="metric-icon">⌖</span></div><div class="metric-value phase-value"><strong id="activePhase">01</strong><span class="phase-name">FOUNDATION</span></div><div class="metric-foot"><span id="phaseDetail">Environment & planning</span><span class="metric-tag">IN PROGRESS</span></div></article>
+        <article class="metric-card glass"><div class="metric-head"><span>PROJECT BUDGET</span><span class="metric-icon">◎</span></div><div class="metric-value"><strong id="budgetTotal">KES 0</strong><span class="metric-trend">PLANNED ESTIMATE</span></div><div class="metric-foot"><span>Enter local supplier quotes</span><button class="text-btn" id="editBudget">Edit budget ↗</button></div></article>
+      </section>
+
+      <section class="section-block" id="roadmap">
+        <div class="section-heading"><div><div class="eyebrow">01 / BUILD SEQUENCE</div><h2>From concept to <em>connection.</em></h2><p>A staged route keeps the first prototype achievable while preserving the larger ambition.</p></div><div class="heading-actions"><span class="small-counter" id="roadmapCounter">0 / 6 COMPLETE</span><button class="outline-btn" id="resetProgress">Reset progress ↺</button></div></div>
+        <div class="roadmap">
+          <div class="roadmap-line"><span id="roadmapLine"></span></div>
+          <div class="phase-list" id="phaseList">
+            <article class="phase-card current" data-phase="0"><div class="phase-node">01</div><div class="phase-card-body"><div class="phase-top"><span class="phase-status">CURRENT PHASE</span><span class="phase-time">WEEK 1</span></div><h3>Foundation & setup</h3><p>Set up the workspace, confirm requirements and source the first components.</p><div class="phase-progress"><span style="width:0%"></span></div><div class="phase-bottom"><span>0 / 3 tasks</span><button class="phase-open" data-open-phase="0">View tasks ↗</button></div></div></article>
+            <article class="phase-card" data-phase="1"><div class="phase-node">02</div><div class="phase-card-body"><div class="phase-top"><span class="phase-status">UP NEXT</span><span class="phase-time">WEEK 2</span></div><h3>Electronics bench</h3><p>Wire the ESP32, driver channels and fans; validate each output safely.</p><div class="phase-progress"><span style="width:0%"></span></div><div class="phase-bottom"><span>0 / 4 tasks</span><button class="phase-open" data-open-phase="1">View tasks ↗</button></div></div></article>
+            <article class="phase-card" data-phase="2"><div class="phase-node">03</div><div class="phase-card-body"><div class="phase-top"><span class="phase-status">PLANNED</span><span class="phase-time">WEEK 3</span></div><h3>Airflow & enclosure</h3><p>Build three separated scent paths and a serviceable cartridge layout.</p><div class="phase-progress"><span style="width:0%"></span></div><div class="phase-bottom"><span>0 / 3 tasks</span><button class="phase-open" data-open-phase="2">View tasks ↗</button></div></div></article>
+            <article class="phase-card" data-phase="3"><div class="phase-node">04</div><div class="phase-card-body"><div class="phase-top"><span class="phase-status">PLANNED</span><span class="phase-time">WEEK 4</span></div><h3>Firmware & interface</h3><p>Program the local control panel, timed releases and fail-safe behaviour.</p><div class="phase-progress"><span style="width:0%"></span></div><div class="phase-bottom"><span>0 / 3 tasks</span><button class="phase-open" data-open-phase="3">View tasks ↗</button></div></div></article>
+            <article class="phase-card" data-phase="4"><div class="phase-node">05</div><div class="phase-card-body"><div class="phase-top"><span class="phase-status">PLANNED</span><span class="phase-time">WEEK 5</span></div><h3>Local transmission</h3><p>Send scent codes from a sender screen to a receiver device on Wi-Fi.</p><div class="phase-progress"><span style="width:0%"></span></div><div class="phase-bottom"><span>0 / 3 tasks</span><button class="phase-open" data-open-phase="4">View tasks ↗</button></div></div></article>
+            <article class="phase-card" data-phase="5"><div class="phase-node">06</div><div class="phase-card-body"><div class="phase-top"><span class="phase-status">VISION</span><span class="phase-time">LATER</span></div><h3>Internet & scent capture</h3><p>Explore secure remote messaging, sensor arrays and scent recognition.</p><div class="phase-progress"><span style="width:0%"></span></div><div class="phase-bottom"><span>0 / 4 tasks</span><button class="phase-open" data-open-phase="5">View tasks ↗</button></div></div></article>
+          </div>
+        </div>
+        <div class="task-panel glass" id="taskPanel"><div class="task-panel-head"><div><span class="eyebrow">SELECTED PHASE</span><h3 id="taskPanelTitle">01 — Foundation & setup</h3></div><button class="close-btn" id="closeTasks" aria-label="Close tasks">×</button></div><div id="taskItems" class="task-items"></div></div>
+      </section>
+
+      <section class="dashboard-grid" id="requirements">
+        <article class="panel glass requirements-panel"><div class="panel-heading"><div><div class="eyebrow">02 / PROCUREMENT</div><h2>Requirements <em>readiness</em></h2></div><button class="dots-btn" title="Requirements options">•••</button></div><div class="chart-wrap"><div class="donut-wrap"><svg viewBox="0 0 180 180" class="donut" aria-label="Requirements readiness chart"><circle class="donut-bg" cx="90" cy="90" r="70"></circle><circle class="donut-progress" id="donutProgress" cx="90" cy="90" r="70"></circle></svg><div class="donut-center"><strong id="donutPct">0%</strong><span>READY</span></div></div><div class="legend" id="reqLegend"><div><i class="legend-dot ready"></i><span>Ready</span><b id="legendReady">0</b></div><div><i class="legend-dot pending"></i><span>To source</span><b id="legendPending">12</b></div><div><i class="legend-dot later"></i><span>Later phase</span><b>0</b></div></div></div><div class="divider"></div><div class="req-list" id="reqList"></div><button class="full-outline" id="showAllReq">View all requirements <span>→</span></button></article>
+        <article class="panel glass budget-panel"><div class="panel-heading"><div><div class="eyebrow">03 / COST PLANNING</div><h2>Budget <em>snapshot</em></h2></div><span class="subtle-label">ESTIMATES ONLY</span></div><div class="budget-total"><span>Planned component allowance</span><strong id="budgetBig">KES 0</strong></div><div class="bar-chart" id="budgetChart"><div class="bar-grid"><span>100%</span><span>75%</span><span>50%</span><span>25%</span><span>0%</span></div><div class="bars" id="budgetBars"></div></div><div class="chart-legend"><span><i class="legend-dot ready"></i> Estimated allocation</span><span class="muted">Edit values to match supplier quotes</span></div><button class="full-outline" id="budgetDetails">Edit component estimates <span>→</span></button></article>
+      </section>
+
+      <section class="dashboard-grid lower-grid" id="architecture">
+        <article class="panel glass architecture-panel"><div class="panel-heading"><div><div class="eyebrow">04 / SYSTEM DESIGN</div><h2>Signal <em>architecture</em></h2></div><span class="subtle-label">DSC v0.1</span></div><div class="signal-flow"><div class="signal-node"><span class="node-icon">⌕</span><b>Sender</b><small>Web interface</small></div><div class="flow-arrow"><span></span><small>HTTP / Wi-Fi</small></div><div class="signal-node"><span class="node-icon">⌘</span><b>Controller</b><small>ESP32 receiver</small></div><div class="flow-arrow"><span></span><small>GPIO control</small></div><div class="signal-node"><span class="node-icon">✳</span><b>Output</b><small>3 scent channels</small></div></div><div class="code-preview"><div class="code-top"><span><i></i><i></i><i></i> scent-code.json</span><span>DSC / 0.1</span></div><pre><code><span class="code-purple">{</span>
+  <span class="code-blue">"protocol"</span>: <span class="code-green">"DSC"</span>,
+  <span class="code-blue">"scent_id"</span>: <span class="code-green">"COFFEE_001"</span>,
+  <span class="code-blue">"intensity"</span>: <span class="code-orange">40</span>,
+  <span class="code-blue">"duration_ms"</span>: <span class="code-orange">3000</span>,
+  <span class="code-blue">"channel"</span>: <span class="code-orange">1</span>
+<span class="code-purple">}</span></code></pre></div><p class="note-line"><span>ⓘ</span> A proposed message format for the first controlled prototype — not a universal scent standard.</p></article>
+        <article class="panel glass activity-panel"><div class="panel-heading"><div><div class="eyebrow">05 / PROJECT TELEMETRY</div><h2>Progress <em>over time</em></h2></div><span class="subtle-label">ACTIVITY LOG</span></div><div class="line-chart-wrap"><svg id="progressChart" viewBox="0 0 520 210" preserveAspectRatio="none" role="img" aria-label="Project progress over time"><defs><linearGradient id="areaFill" x1="0" x2="0" y1="0" y2="1"><stop offset="0%" stop-color="#70e1c0" stop-opacity=".28"/><stop offset="100%" stop-color="#70e1c0" stop-opacity="0"/></linearGradient></defs><g class="chart-grid"><line x1="35" y1="25" x2="505" y2="25"/><line x1="35" y1="65" x2="505" y2="65"/><line x1="35" y1="105" x2="505" y2="105"/><line x1="35" y1="145" x2="505" y2="145"/><line x1="35" y1="185" x2="505" y2="185"/></g><g class="chart-ylabels"><text x="5" y="29">100</text><text x="12" y="69">75</text><text x="12" y="109">50</text><text x="12" y="149">25</text><text x="19" y="189">0</text></g><path id="chartArea" d="M35 185 L505 185 Z" fill="url(#areaFill)"/><path id="chartLine" d="M35 185 L505 185" fill="none" stroke="#70e1c0" stroke-width="3" stroke-linecap="round"/><g id="chartPoints"></g></svg><div class="chart-xlabels"><span>START</span><span>BUILD</span><span>TEST</span><span>CONNECT</span><span>LAUNCH</span></div></div><div class="activity-summary"><div><b id="activityUpdates">0</b><span>updates logged</span></div><div><b id="activityLast">—</b><span>last activity</span></div><button class="text-btn" id="viewJournal">Open journal ↗</button></div></article>
+      </section>
+
+      <section class="section-block lab-section" id="lab">
+        <div class="section-heading"><div><div class="eyebrow">06 / INTERACTIVE SIMULATOR</div><h2>Test the <em>scent signal.</em></h2><p>Preview the proposed sender-to-receiver interaction. This simulator does not control physical hardware.</p></div><span class="sim-badge"><span class="pulse"></span> SOFTWARE SIMULATION</span></div>
+        <div class="lab-grid">
+          <div class="simulator glass"><div class="sim-top"><span>TRANSMITTER CONSOLE</span><span class="mono">DSC / LOCAL TEST</span></div><div class="scent-options"><button class="scent-option selected" data-scent="coffee"><span class="scent-emoji">☕</span><span><b>Coffee</b><small>COFFEE_001</small></span><i>↗</i></button><button class="scent-option" data-scent="orange"><span class="scent-emoji">◉</span><span><b>Orange</b><small>ORANGE_001</small></span><i>↗</i></button><button class="scent-option" data-scent="rose"><span class="scent-emoji">✿</span><span><b>Rose</b><small>ROSE_001</small></span><i>↗</i></button></div><div class="sim-controls"><label for="duration">Release duration <output id="durationValue">3.0 sec</output></label><input id="duration" type="range" min="1" max="5" step=".5" value="3"><div class="range-labels"><span>1 sec</span><span>5 sec</span></div><button class="send-btn" id="sendSignal"><span>Transmit scent code</span><b>↗</b></button></div></div>
+          <div class="receiver glass"><div class="receiver-top"><span>RECEIVER / UNIT 001</span><span class="receiver-status" id="receiverStatus"><i></i> STANDBY</span></div><div class="receiver-visual"><div class="receiver-ring ring-one"></div><div class="receiver-ring ring-two"></div><div class="receiver-core" id="receiverCore">✳</div><div class="signal-wave wave-one"></div><div class="signal-wave wave-two"></div></div><div class="receiver-readout"><div><small>ACTIVE CHANNEL</small><b id="activeChannel">—</b></div><div><small>SIGNAL DURATION</small><b id="activeDuration">—</b></div><div><small>PACKET STATUS</small><b id="packetStatus">IDLE</b></div></div><div class="terminal"><div class="terminal-head"><span>DEVICE OUTPUT</span><span>● ● ●</span></div><div id="terminalLines"><p><i>09:00:00</i> Digital Scent simulator initialised.</p><p><i>09:00:01</i> Awaiting transmission command...</p></div></div></div>
+        </div>
+      </section>
+
+      <section class="journal-section" id="journal">
+        <div class="section-heading"><div><div class="eyebrow">07 / RESEARCH NOTES</div><h2>Keep a record of <em>every experiment.</em></h2><p>Capture decisions, test results, supplier details and lessons learned.</p></div></div>
+        <div class="journal-grid"><form class="journal-form glass" id="journalForm"><label for="noteTitle">ENTRY TITLE</label><input id="noteTitle" placeholder="e.g. ESP32 board selected" required><label for="noteType">CATEGORY</label><select id="noteType"><option>Build update</option><option>Research</option><option>Experiment result</option><option>Decision</option><option>Issue / blocker</option></select><label for="noteBody">NOTES</label><textarea id="noteBody" rows="4" placeholder="What happened? What did you learn? What comes next?" required></textarea><button class="primary-btn" type="submit">Save journal entry <span>＋</span></button></form><div class="journal-feed glass"><div class="feed-head"><b>PROJECT JOURNAL</b><span id="journalCount">0 ENTRIES</span></div><div id="journalEntries" class="journal-entries"><div class="empty-state"><span>✎</span><b>No entries yet</b><small>Your project notes will appear here.</small></div></div></div></div>
+      </section>
+      <footer class="footer"><div class="brand-mini"><span class="brand-mark"><span></span><span></span><span></span></span> DIGITAL SCENT</div><span>AN EXPERIMENT IN A NEW COMMUNICATION MEDIUM</span><span>PROTOTYPE 01 · 2026</span></footer>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="modalBackdrop" aria-hidden="true"><div class="modal glass" role="dialog" aria-modal="true" aria-labelledby="modalTitle"><div class="modal-head"><div><div class="eyebrow">PROJECT SETTINGS</div><h2 id="modalTitle">Update project</h2></div><button class="close-btn" id="modalClose">×</button></div><div id="modalContent"></div></div></div>
+  <div class="toast" id="toast"><span>✓</span><b id="toastText">Saved</b></div>
+  <script src="app.js"></script>
+</body>
+</html>
